@@ -1,0 +1,118 @@
+﻿@model Logistics.Mvc.ViewModel.ShipmentVM
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Create Shipment";
+}
+
+<h2>Create Shipment</h2>
+
+<form asp-action="Create" method="post" class="row g-3 needs-validation" novalidate>
+    <div class="col-md-6">
+        <label asp-for="ClientId" class="form-label"></label>
+        <select asp-for="ClientId" class="form-select" required>
+            <option value="">-- select client --</option>
+            @foreach (var c in (IEnumerable<Logistics.Domain.DTOs.ClientDto>)(ViewBag.Clients ?? Enumerable.Empty<Logistics.Domain.DTOs.ClientDto>()))
+            {
+                <option value="@c.ClientId" selected="@(Model.ClientId == c.ClientId ? "selected" : null)">@c.Name</option>
+            }
+        </select>
+        <span asp-validation-for="ClientId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="VehicleId" class="form-label"></label>
+        <select asp-for="VehicleId" class="form-select">
+            <option value="">-- none --</option>
+            @foreach (var v in (IEnumerable<Logistics.Domain.DTOs.VehicleDto>)(ViewBag.Vehicles ?? Enumerable.Empty<Logistics.Domain.DTOs.VehicleDto>()))
+            {
+                <option value="@v.VehicleId" selected="@(Model.VehicleId == v.VehicleId ? "selected" : null)">@v.RegistrationNumber</option>
+            }
+        </select>
+        <span asp-validation-for="VehicleId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Origin" class="form-label"></label>
+        <input asp-for="Origin" class="form-control" />
+        <span asp-validation-for="Origin" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Destination" class="form-label"></label>
+        <input asp-for="Destination" class="form-control" />
+        <span asp-validation-for="Destination" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="WeightKg" class="form-label"></label>
+        <input asp-for="WeightKg" class="form-control" type="number" min="0" />
+        <span asp-validation-for="WeightKg" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="PickupDate" class="form-label"></label>
+        <input asp-for="PickupDate" class="form-control" type="date" />
+        <span asp-validation-for="PickupDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="DeliveryDate" class="form-label"></label>
+        <input asp-for="DeliveryDate" class="form-control" type="date" />
+        <div class="invalid-feedback" data-date-error-for="DeliveryDate"></div>
+        <span asp-validation-for="DeliveryDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" class="form-select">
+            <option value="Planned">Planned</option>
+            <option value="InTransit">In Transit</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        // existing date-check script (keeps client-side validation)
+        (function () {
+            'use strict';
+            function checkDates(form) {
+                var pickup = form.querySelector('[name="PickupDate"]');
+                var delivery = form.querySelector('[name="DeliveryDate"]');
+                var feedback = form.querySelector('[data-date-error-for="DeliveryDate"]');
+                if (delivery) delivery.classList.remove('is-invalid');
+                if (feedback) feedback.textContent = '';
+                if (!pickup || !delivery) return true;
+                var p = pickup.value ? new Date(pickup.value) : null;
+                var d = delivery.value ? new Date(delivery.value) : null;
+                if (p && d && d < p) {
+                    if (delivery) delivery.classList.add('is-invalid');
+                    if (feedback) feedback.textContent = 'Delivery date cannot be earlier than pickup date.';
+                    return false;
+                }
+                return true;
+            }
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    var validDates = checkDates(form);
+                    if (!form.checkValidity() || !validDates) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+                form.addEventListener('change', function () { checkDates(form); }, false);
+            });
+        })();
+    </script>
+}

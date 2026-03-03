@@ -1,0 +1,17 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Logistics.Domain.DTOs.ClientDto
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Create Client</h2>
+<form asp-action="Create" method="post">
+    <div><label>Name</label><input asp-for="Name" class="form-control" /></div>
+    <div><label>Email</label><input asp-for="ContactEmail" class="form-control" /></div>
+    <div><label>Phone</label><input asp-for="ContactPhone" class="form-control" /></div>
+    <div><label>Address</label><input asp-for="Address" class="form-control" /></div>
+    <button class="btn btn-primary" type="submit">Save</button>
+</form>

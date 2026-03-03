@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Logistics.Api/Logistics.Api.csproj" />
+  <Project Path="Logistics.Domain/Logistics.Domain.csproj" />
+  <Project Path="Logistics.Infrastructure/Logistics.Infrastructure.csproj" />
+  <Project Path="Logistics.Mvc/Logistics.Mvc.csproj" />
+  <Project Path="Logistics.Shared/Logistics.Shared.csproj" />
+  <Project Path="Logistics.Tests/Logistics.Tests.csproj" />
+</Solution>

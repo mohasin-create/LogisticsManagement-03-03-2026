@@ -1,0 +1,18 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Logistics.Mvc.ViewModel.ShipmentVM
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Shipment Details</h2>
+<ul class="list-group">
+    <li class="list-group-item"><b>Id:</b> @Model.ShipmentId</li>
+    <li class="list-group-item"><b>Client:</b> @Model.ClientId</li>
+    <li class="list-group-item"><b>Vehicle:</b> @Model.VehicleId</li>
+    <li class="list-group-item"><b>Origin:</b> @Model.Origin</li>
+    <li class="list-group-item"><b>Destination:</b> @Model.Destination</li>
+    <li class="list-group-item"><b>Status:</b> @Model.Status</li>
+</ul>
